@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מילים לפסיכומטרי</title>
+<meta name="claude:search" content="אפליקציית לימוד אישית לאוצר מילים בעברית ובאנגלית לקראת הבחינה הפסיכומטרית. כרטיסיות עם חזרות מרווחות, מבחנים, השלמת משפטים, הוספה וייבוא מילים, מעקב התקדמות ורצף ימים. דומה לאנקי ולקוויזלט.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#2b2f33;--mut:#6b7280;--acc:#4f7c82;--accbg:#e6efef;--ok:#3f8f5f;--okbg:#e3f2e8;--bad:#c0605a;--badbg:#f8e6e4;--line:#e6e2d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f22;--card:#252a2e;--ink:#e8e6e1;--mut:#9aa3ab;--acc:#7fb0b6;--accbg:#2c3b3d;--ok:#6fc08e;--okbg:#26382d;--bad:#e08a84;--badbg:#3d2a29;--line:#343a3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1f22;--card:#252a2e;--ink:#e8e6e1;--mut:#9aa3ab;--acc:#7fb0b6;--accbg:#2c3b3d;--ok:#6fc08e;--okbg:#26382d;--bad:#e08a84;--badbg:#3d2a29;--line:#343a3f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:1.25rem;margin:4px 0 10px}h2{font-size:1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;background:var(--accbg);padding:4px;border-radius:12px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0001}
+button{font:inherit;cursor:pointer}
+.btn{border:0;background:var(--acc);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;width:100%}
+.btn.sec{background:var(--accbg);color:var(--acc)}.btn.bad{background:var(--badbg);color:var(--bad)}.btn.ok{background:var(--okbg);color:var(--ok)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--accbg);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:1.4rem}.stat span{font-size:.8rem;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
+.mut{color:var(--mut);font-size:.85rem}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:start;color:var(--ink)}.mode small{display:block;color:var(--mut)}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;padding:12px 4px;color:var(--mut)}nav button.on{color:var(--acc);font-weight:700}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+textarea{min-height:90px}
+.flash{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;gap:10px}
+.flash .w{font-size:2rem;font-weight:700}.flash .ex{color:var(--mut);font-style:italic}
+.opt{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border:0}
+.dot{font-size:.75rem;color:var(--mut);white-space:nowrap}
+summary{cursor:pointer;color:var(--acc);margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.x{border:0;background:var(--accbg);color:var(--acc);border-radius:10px;padding:8px 14px}
+.note{background:var(--accbg);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.9rem}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="מילים"><meta name="theme-color" content="#4f7c82">
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+const KEY='psy-vocab-v1',INT=[0,1,3,7,14,30,60],NEW_PER_DAY=10;
+const SEED=[
+['he','מתון','שקול ומאופק, לא קיצוני','אדם שאינו נוטה לקצוות ופועל בשיקול דעת','הוא ידוע כאדם מתון ושקול.'],
+['he','אפוף','מוקף ועטוף במשהו','מצב שבו דבר מלווה באווירה או בתחושה מסוימת','האירוע נשאר אפוף מסתורין.'],
+['he','הפכפך','משתנה כל הזמן, לא יציב','אדם או דבר שאי אפשר לסמוך על עקביותו','מזג האוויר באביב הפכפך.'],
+['he','נחרץ','החלטי, תקיף','מי שמביע עמדה בלי היסוס','המנהל היה נחרץ בהחלטתו לסגור את הסניף.'],
+['he','מגמה','כיוון התפתחות כללי','נטייה של תהליך להתפתח בכיוון מסוים לאורך זמן','בשנים האחרונות ניכרת מגמה של עלייה במחירי הדיור.'],
+['he','זעום','מועט מאוד','כמות קטנה בהרבה ממה שנדרש','התקציב שהוקצה לפרויקט היה זעום.'],
+['he','התרפס','השפיל את עצמו כדי לזכות ביחס טוב','התנהגות חנפנית כלפי אדם בעל כוח','הוא התרפס לפני הבוס כדי לקבל קידום.'],
+['he','מופלא','יוצא דופן, נפלא ביותר','משהו שמעורר השתאות בגלל איכותו','הנוף מהפסגה היה מופלא.'],
+['en','ephemeral','קצר־ימים, חולף','Lasting for a very short time.','Fame in the digital age can be ephemeral.'],
+['en','ambiguous','דו־משמעי, לא ברור','Open to more than one interpretation.','The instructions were ambiguous, so everyone understood them differently.'],
+['en','meticulous','קפדן, מדוקדק','Showing great attention to detail.','She is meticulous about checking every figure twice.'],
+['en','reluctant','מהסס, לא שש לעשות משהו','Unwilling and hesitant to do something.','He was reluctant to share his plans.'],
+['en','scarce','נדיר, במחסור','Not available in large enough amounts.','Fresh water is scarce in the desert.'],
+['en','mitigate','להקל, למתן','To make something less severe or harmful.','Planting trees can mitigate the effects of pollution.'],
+['en','candid','גלוי לב, כן','Honest and direct, even when it is uncomfortable.','Thank you for your candid feedback.'],
+['en','inevitable','בלתי נמנע','Certain to happen; impossible to avoid.','With the storm approaching, delays were inevitable.']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(deck,w,tr,def,ex,note)=>({id:uid(),deck,w,tr,def:def||'',ex:ex||'',note:note||'',box:0,due:day(),hist:[]});
+let S,P=null,tab='home',editId=null,msg='',saveOk=true,armed=null,exportText=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.words))S={words:SEED.map(r=>mk(...r)),days:[],deck:'he',rev:false};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}}
+const wsOf=d=>S.words.filter(w=>w.deck===d);
+function stats(d){const ws=wsOf(d),seen=ws.filter(w=>w.hist.length),t=day();return{total:ws.length,seen:seen.length,rem:seen.filter(w=>w.box>=3).length,due:seen.filter(w=>w.due<=t).length,fresh:ws.length-seen.length}}
+function streak(){let n=0,d=new Date();const s=new Set(S.days);if(!s.has(day(d)))d.setDate(d.getDate()-1);while(s.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+function dailyQueue(){const ws=wsOf(S.deck),t=day();
+ const due=ws.filter(w=>w.hist.length&&w.due<=t).sort((a,b)=>a.box-b.box||(a.due<b.due?-1:1));
+ const today=ws.filter(w=>w.hist.length&&w.hist[0][0]===t).length;
+ const fresh=ws.filter(w=>!w.hist.length).slice(0,Math.max(0,(S.newPer||100)-today));
+ return due.concat(fresh)}
+function grade(w,ok){const t=day();w.hist.push([t,ok?1:0]);w.box=ok?Math.min(6,w.box+1):0;w.due=plus(INT[w.box]);if(!S.days.includes(t))S.days.push(t);save()}
+const hasCloze=w=>w.ex&&(w.deck==='en'?new RegExp('\\b'+w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(w.ex):w.ex.includes(w.w));
+const blank=w=>w.deck==='en'?w.ex.replace(new RegExp('\\b'+w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'_____'):w.ex.replace(w.w,'_____');
+function start(mode){
+ const ws=wsOf(S.deck);let q;msg='';
+ if(mode==='daily')q=dailyQueue();
+ else if(mode==='weak')q=shuffle(ws.filter(w=>w.hist.length&&w.box<3)).slice(0,15);
+ else{q=ws.slice().sort((a,b)=>a.due<b.due?-1:1).slice(0,mode==='cards'?15:12);q=shuffle(q)}
+ if(mode==='cloze')q=shuffle(ws.filter(hasCloze)).slice(0,10);
+ if(['quiz','rev','cloze'].includes(mode)&&ws.length<4){msg='למבחן צריך לפחות 4 מילים בחפיסה.';return render()}
+ if(!q.length){msg=mode==='weak'?'אין כרגע מילים שקשה לך לזכור. כל הכבוד!':mode==='cloze'?'אין מילים שהדוגמה שלהן כוללת את המילה עצמה.':'אין מילים לתרגול בחפיסה הזו.';return render()}
+ P={mode,q:q.map(w=>w.id),i:0,flip:false,ok:0,bad:0,rq:{},opts:null,ans:null};render()}
+const cur=()=>S.words.find(w=>w.id===P.q[P.i]);
+function answer(ok){const w=cur();grade(w,ok);ok?P.ok++:P.bad++;
+ if(!ok&&!P.rq[w.id]&&P.mode!=='daily'||(!ok&&P.mode==='daily'&&!P.rq[w.id])){P.rq[w.id]=1;P.q.push(w.id)}
+ next()}
+function next(){P.i++;P.flip=false;P.opts=null;P.ans=null;render()}
+function mkOpts(w){const key=P.mode==='rev'||P.mode==='cloze'?'w':'tr';
+ const seen=new Set([w[key]]),o=[];
+ for(const x of shuffle(wsOf(w.deck))){if(!seen.has(x[key])){seen.add(x[key]);o.push(x[key]);if(o.length===3)break}}
+ return shuffle(o.concat(w[key]))}
+function pick(i){const w=cur(),key=P.mode==='rev'||P.mode==='cloze'?'w':'tr';P.ans=i;const ok=P.opts[i]===w[key];grade(w,ok);ok?P.ok++:P.bad++;render()}
+function arm(id,fn){if(armed===id){armed=null;fn()}else{armed=id;render();setTimeout(()=>{if(armed===id){armed=null;render()}},3500)}}
+const dirA='dir="auto"';
+function renderPractice(){
+ const app=$('#app'),w=P.i<P.q.length?cur():null,total=P.q.length;
+ let h=`<div class="top"><button class="x" data-a="${w?'finish':'close'}">${w?'סיום ושמירה':'✕ סגירה'}</button><span class="mut">${Math.min(P.i+1,total)} / ${total}</span></div>`;
+ if(!w){const n=P.ok+P.bad;
+  h+=`<div class="card" style="text-align:center"><h1>סיימת! 🎉</h1><p>ידעת <b>${P.ok}</b> מתוך ${n} תשובות.</p><p class="mut">ההתקדמות נשמרה ✓</p><button class="btn" data-a="close">חזרה לדף הראשי</button></div>`;
+  app.innerHTML=h;return}
+ if(P.mode==='cards'||P.mode==='daily'||P.mode==='weak'){
+  const front=S.rev?w.tr:w.w,backTitle=S.rev?w.w:w.tr;
+  if(!P.flip)h+=`<div class="card flash" data-a="flip"><div class="w" ${dirA}>${esc(front)}</div><div class="mut">לחצי כדי לראות את התשובה</div></div>`;
+  else{h+=`<div class="card flash" data-a="flip"><div class="w" ${dirA}>${esc(backTitle)}</div>${w.def?`<div ${dirA}>${esc(w.def)}</div>`:''}${w.ex?`<div class="ex" ${dirA}>${esc(w.ex)}</div>`:''}${w.note?`<div class="mut" ${dirA}>📝 ${esc(w.note)}</div>`:''}</div>
+   <div class="row"><button class="btn bad" data-a="no">לא ידעתי</button><button class="btn ok" data-a="yes">ידעתי</button></div>`}
+ }else{
+  if(!P.opts)P.opts=mkOpts(w);
+  const key=P.mode==='quiz'?'tr':'w',q=P.mode==='quiz'?w.w:P.mode==='rev'?(w.tr+(w.deck==='en'?'':'')):blank(w);
+  const lab=P.mode==='quiz'?'מה הפירוש?':P.mode==='rev'?'איזו מילה מתאימה לפירוש?':'איזו מילה משלימה את המשפט?';
+  h+=`<div class="card"><div class="mut">${lab}</div><div class="w" style="font-size:1.6rem;font-weight:700;margin-top:6px" ${dirA}>${esc(q)}</div>${P.mode==='rev'&&w.def?`<div class="mut" ${dirA}>${esc(w.def)}</div>`:''}</div>`;
+  P.opts.forEach((o,i)=>{let c='opt';if(P.ans!==null){if(o===w[key])c+=' ok';else if(i===P.ans)c+=' bad'}
+   h+=`<button class="${c}" data-a="pick" data-i="${i}" ${P.ans!==null?'disabled':''} ${dirA}>${esc(o)}</button>`});
+  if(P.ans!==null){h+=`<div class="card">${P.mode!=='quiz'?`<b ${dirA}>${esc(w.w)}</b> — ${esc(w.tr)}<br>`:''}${w.def?`<span ${dirA}>${esc(w.def)}</span><br>`:''}${w.ex?`<i class="mut" ${dirA}>${esc(w.ex)}</i>`:''}</div><button class="btn" data-a="next">הבא</button>`}
+ }
+ app.innerHTML=h}
+function bars(){return ['he','en'].map(d=>{const s=stats(d),p=s.total?Math.round(s.rem/s.total*100):0;
+ return `<div><div class="row" style="justify-content:space-between"><b>${d==='he'?'עברית':'English'}</b><span class="mut">${s.rem} זכורות מתוך ${s.total}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}
+function renderHome(){const s=stats(S.deck),q=dailyQueue(),due=q.filter(w=>w.hist.length).length,fresh=q.length-due;
+ return `<div class="tabs"><button data-a="deck" data-d="he" class="${S.deck==='he'?'on':''}">אוצר מילים בעברית</button><button data-a="deck" data-d="en" class="${S.deck==='en'?'on':''}">Vocabulary – English</button></div>
+ ${msg?`<div class="note">${esc(msg)}</div>`:''}
+ ${saveOk?'':'<div class="note">⚠️ הדפדפן לא מאפשר שמירה. גבי את הנתונים בלשונית "גיבוי".</div>'}
+ <div class="card"><h2>היום</h2><p style="margin:0 0 10px">${q.length?`<b>${due}</b> מילים לחזרה · <b>${fresh}</b> חדשות`:'סיימת את כל החזרות להיום 👏'}</p><button class="btn" data-a="start" data-m="daily" ${q.length?'':'disabled'}>התחילי חזרה יומית</button></div>
+ <div class="card"><div class="grid"><div class="stat"><b>${s.seen}</b><span>נלמדו</span></div><div class="stat"><b>${s.rem}</b><span>זכורות</span></div><div class="stat"><b>${s.due}</b><span>דורשות חזרה</span></div><div class="stat"><b>${streak()}</b><span>ימי רצף 🔥</span></div></div></div>
+ <div class="card"><h2>התקדמות</h2>${bars()}</div>
+ <h2>מצבי תרגול</h2>
+ <div class="grid" style="margin-bottom:10px">
+ <button class="mode" data-a="start" data-m="cards">כרטיסיות<small>תרגול חופשי</small></button>
+ <button class="mode" data-a="start" data-m="quiz">מבחן<small>מילה ← פירוש</small></button>
+ <button class="mode" data-a="start" data-m="rev">זיהוי מילה<small>פירוש ← מילה</small></button>
+ <button class="mode" data-a="start" data-m="cloze">השלמת משפט<small>בחירת המילה החסרה</small></button>
+ <button class="mode" data-a="start" data-m="weak" style="grid-column:1/3">רק מילים שעוד לא זכורות<small>מילים שטעית בהן לאחרונה</small></button></div>
+ <label class="mut"><input type="checkbox" id="rev" ${S.rev?'checked':''} style="width:auto;margin-inline-end:6px">בכרטיסיות: להציג קודם את הפירוש</label>
+ <label class="mut" style="display:block;margin-top:10px">מילים חדשות ביום: <select id="newper" style="width:auto;margin:0 6px">${[10,20,30,50,100].map(n=>`<option value="${n}" ${(S.newPer||100)===n?'selected':''}>${n}</option>`).join('')}</select></label>`}
+function listHtml(f){const q=(f||'').trim().toLowerCase();
+ const ws=wsOf(S.deck).filter(w=>!q||(w.w+w.tr+w.def).toLowerCase().includes(q));
+ if(!ws.length)return '<p class="mut">אין מילים להצגה.</p>';
+ return ws.map(w=>`<div class="item" data-a="edit" data-id="${w.id}"><div><b ${dirA}>${esc(w.w)}</b><div class="mut" ${dirA}>${esc(w.tr)}</div></div><span class="dot">${w.hist.length?'שלב '+w.box+'/6':'חדשה'}</span></div>`).join('')}
+function renderWords(){const e=S.words.find(w=>w.id===editId)||{};
+ return `<div class="tabs"><button data-a="deck" data-d="he" class="${S.deck==='he'?'on':''}">עברית</button><button data-a="deck" data-d="en" class="${S.deck==='en'?'on':''}">English</button></div>
+ <div class="card"><h2>${editId?'עריכת מילה':'הוספה מהירה'}</h2>
+ <input id="f-w" placeholder="מילה" ${dirA} value="${esc(e.w)}"><input id="f-tr" placeholder="${S.deck==='he'?'פירוש':'תרגום לעברית'}" ${dirA} value="${esc(e.tr)}">
+ <details ${e.def||e.ex||e.note?'open':''}><summary>הסבר, דוגמה והערות</summary><input id="f-def" placeholder="${S.deck==='he'?'הסבר קצר':'הסבר באנגלית'}" ${dirA} value="${esc(e.def)}"><input id="f-ex" placeholder="משפט לדוגמה" ${dirA} value="${esc(e.ex)}"><input id="f-note" placeholder="הערה אישית" ${dirA} value="${esc(e.note)}"></details>
+ ${msg?`<div class="note">${esc(msg)}</div>`:''}
+ <div class="row"><button class="btn" data-a="saveword">${editId?'שמירה':'הוספה'}</button>${editId?`<button class="btn sec" data-a="canceledit">ביטול</button><button class="btn bad" data-a="delword">${armed==='del'?'בטוחה? לחצי שוב':'מחיקה'}</button>`:''}</div></div>
+ <input id="search" placeholder="🔍 חיפוש" ${dirA}><div class="card" id="list">${listHtml('')}</div>`}
+function renderBackup(){return `${msg?`<div class="note">${esc(msg)}</div>`:''}
+ <div class="card"><h2>גיבוי וייצוא</h2><p class="mut">הנתונים נשמרים בדפדפן הזה. כדי לעבור למכשיר אחר, ייצאי גיבוי וייבאי אותו שם.</p>
+ <div class="row"><button class="btn" data-a="expjson">גיבוי מלא (JSON)</button><button class="btn sec" data-a="expcsv">ייצוא החפיסה (CSV)</button></div>
+ ${exportText?`<p class="mut">ההורדה לא זמינה כאן. העתיקי את הטקסט ושמרי אותו בקובץ:</p><textarea readonly>${esc(exportText)}</textarea>`:''}</div>
+ <div class="card"><h2>ייבוא מילים לחפיסה: ${S.deck==='he'?'עברית':'English'}</h2>
+ <p class="mut">כל שורה היא מילה: מילה, פירוש, הסבר, דוגמה (הפרדה בפסיק, טאב, נקודה־פסיק או |). אפשר גם "מילה - פירוש".</p>
+ <textarea id="paste" placeholder="ephemeral | קצר־ימים | Lasting a short time | Fame can be ephemeral" ${dirA}></textarea>
+ <div class="row"><button class="btn" data-a="imptext">ייבוא מהטקסט</button></div><p class="mut" style="margin:10px 0 4px">או בחרי קובץ CSV / גיבוי JSON:</p><input type="file" id="file" accept=".csv,.txt,.json"></div>`}
+function render(){
+ $('#nav').innerHTML=P?'':[['home','בית'],['words','מילים'],['backup','גיבוי']].map(([k,l])=>`<button data-a="tab" data-t="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+ if(P)return renderPractice();
+ const app=$('#app');app.innerHTML=`<h1>מילים לפסיכומטרי</h1>`+(tab==='home'?renderHome():tab==='words'?renderWords():renderBackup())}
+function parse(t){t=t.replace(/^\uFEFF/,'');let d=t.includes('\t')?'\t':t.includes('|')?'|':t.includes(';')?';':t.includes(',')?',':null;
+ if(!d&&/ [-–—] /.test(t)){t=t.replace(/ [-–—] /g,'|');d='|'}
+ const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"'&&!c)q=true;
+  else if(ch===d){r.push(c);c=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';rows.push(r);r=[]}
+  else c+=ch}
+ r.push(c);rows.push(r);return rows.map(r=>r.map(x=>x.trim())).filter(r=>r[0])}
+function importRows(rows){if(rows.length&&['word','מילה'].includes(rows[0][0].toLowerCase()))rows=rows.slice(1);
+ const have=new Set(wsOf(S.deck).map(w=>w.w.toLowerCase()));let add=0,skip=0;
+ for(const [w,tr,def,ex,note] of rows){if(!w||!tr||have.has(w.toLowerCase())){skip++;continue}have.add(w.toLowerCase());S.words.push(mk(S.deck,w,tr,def,ex,note));add++}
+ save();msg=`נוספו ${add} מילים`+(skip?` · דולגו ${skip} (כפולות או חסרות פירוש)`:'')+'.'}
+async function out(name,text,type){exportText=null;if(!window.claude){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg='הקובץ מוכן.';render();return}catch(e){}}try{const d=await claude.use('downloads');if(d){await d.save({filename:name,data:new Blob([text],{type})});msg='הקובץ מוכן.';render();return}}catch(e){if(e&&e.code==='declined'){msg='ההורדה בוטלה.';render();return}}
+ exportText=text;msg='';render()}
+const q2=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+ if(a==='tab'){tab=el.dataset.t;msg='';editId=null;exportText=null;render()}
+ else if(a==='deck'){S.deck=el.dataset.d;msg='';editId=null;save();render()}
+ else if(a==='start')start(el.dataset.m);
+ else if(a==='finish'){if(P.ok+P.bad>0){P.i=P.q.length;render()}else{P=null;msg='';render()}}
+ else if(a==='close'){P=null;msg='';render()}
+ else if(a==='flip'){P.flip=!P.flip;render()}
+ else if(a==='yes')answer(true);else if(a==='no')answer(false);
+ else if(a==='pick')pick(+el.dataset.i);else if(a==='next')next();
+ else if(a==='edit'){editId=el.dataset.id;msg='';render();scrollTo(0,0)}
+ else if(a==='canceledit'){editId=null;msg='';render()}
+ else if(a==='delword')arm('del',()=>{S.words=S.words.filter(w=>w.id!==editId);editId=null;save();msg='המילה נמחקה.';render()});
+ else if(a==='saveword'){const w=$('#f-w').value.trim(),tr=$('#f-tr').value.trim();
+  if(!w||!tr){msg='צריך למלא מילה ופירוש.';render();return}
+  const v={w,tr,def:$('#f-def').value.trim(),ex:$('#f-ex').value.trim(),note:$('#f-note').value.trim()};
+  if(editId){Object.assign(S.words.find(x=>x.id===editId),v);editId=null;msg='נשמר.'}
+  else if(wsOf(S.deck).some(x=>x.w.toLowerCase()===w.toLowerCase())){msg='המילה כבר קיימת בחפיסה.';render();return}
+  else{S.words.unshift(Object.assign(mk(S.deck,w,tr),v));msg='נוספה ✓'}
+  save();render();const f=$('#f-w');f&&f.focus()}
+ else if(a==='expjson')out('vocab-backup-'+day()+'.json',JSON.stringify({app:'psy-vocab',...S}),'application/json');
+ else if(a==='expcsv')out('vocab-'+S.deck+'-'+day()+'.csv','\uFEFFword,meaning,explanation,example,note\n'+wsOf(S.deck).map(w=>[w.w,w.tr,w.def,w.ex,w.note].map(q2).join(',')).join('\n'),'text/csv');
+ else if(a==='imptext'){importRows(parse($('#paste').value));render()}});
+document.addEventListener('input',ev=>{if(ev.target.id==='search')$('#list').innerHTML=listHtml(ev.target.value)});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.id==='rev'){S.rev=t.checked;save()}
+ else if(t.id==='newper'){S.newPer=+t.value;save();render()}
+ else if(t.id==='file'&&t.files[0]){const fr=new FileReader();fr.onload=()=>{const txt=String(fr.result);
+  try{if(txt.trim().startsWith('{')){const j=JSON.parse(txt);if(Array.isArray(j.words)){const ids=new Set(S.words.map(w=>w.id));let n=0;
+    for(const w of j.words){if(!ids.has(w.id)){S.words.push(w);n++}else{const o=S.words.find(x=>x.id===w.id);if(w.hist.length>o.hist.length)Object.assign(o,w)}}
+    S.days=[...new Set(S.days.concat(j.days||[]))];save();msg=`הגיבוי שוחזר (${n} מילים חדשות, שאר ההתקדמות מוזגה).`}else msg='קובץ הגיבוי לא תקין.'}
+   else importRows(parse(txt))}catch(e){msg='לא הצלחתי לקרוא את הקובץ.'}
+  render()};fr.readAsText(t.files[0])}});
+document.addEventListener('keydown',ev=>{if(P&&P.i<P.q.length&&(ev.key===' '||ev.key==='Enter')&&['cards','daily','weak'].includes(P.mode)&&!P.flip&&ev.target===document.body){ev.preventDefault();P.flip=true;render()}});
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
